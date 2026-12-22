@@ -3,7 +3,7 @@
 All sqlite3 handles (``sqlite3*`` and ``sqlite3_stmt*``) are stored as
 ``Int`` (pointer address).  Input C strings are passed as ``Int`` via
 ``unsafe_ptr() → Int`` cast.  Output C-string return values are received
-as ``Pointer[UInt8, MutUntrackedOrigin]`` and immediately copied
+as ``Pointer[UInt8, MutUnsafeUntrackedOrigin]`` and immediately copied
 into owned ``String`` values via ``StringSpan``.
 
 The library is loaded at runtime via ``OwnedDLHandle`` so Mojo's JIT
@@ -64,7 +64,7 @@ def _ptr_to_string(addr: Int) -> String:
     """
     if addr == 0:
         return String("")
-    var p = Pointer[c_char, MutUntrackedOrigin](unsafe_from_address=addr)
+    var p = Pointer[c_char, MutUnsafeUntrackedOrigin](unsafe_from_address=addr)
     return String(StringSpan(unsafe_from_utf8=CStringSpan(unsafe_from_ptr=p)))
 
 
@@ -659,7 +659,7 @@ compiling the SQL it was there to compile.
 """
 
 
-def sqlite_ffi() raises -> ref[MutUntrackedOrigin] Sqlite3FFI:
+def sqlite_ffi() raises -> ref[MutUnsafeUntrackedOrigin] Sqlite3FFI:
     """The process-wide FFI table, borrowed.  Never destroy the referent.
 
     Raises:
