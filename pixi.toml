@@ -3,7 +3,7 @@ authors = [
     "Ehsan M. Kermani <ehsanmok@users.noreply.github.com>",
     "Marius S <39998+winding-lines@users.noreply.github.com>",
 ]
-channels = ["https://conda.modular.com/max", "conda-forge"]
+channels = ["https://conda.modular.com/max-nightly", "https://conda.modular.com/max", "conda-forge"]
 name = "sqlite.mojo"
 version = "0.4.5"
 description = "A Mojo binding to SQLite (libsqlite3) via FFI: connections, prepared statements, and RAII transactions."
@@ -19,14 +19,14 @@ sqlite = ">=3.45,<4"
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "bf35f14774d6e2c71bf74ecb6a7896dad708a24a" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "889f1a724bf4c36650b62632dba0beaa8e6ab171" }
 # One toolchain: the tin, its tests and every consumer use the same Mojo
 # release. A precompiled Mojo package (.mojoc) loads only in the compiler
 # version that built it, so the pin is exact here and in [package] below, and
 # it moves across all magmalake tins together. `mojo` rather than just
 # `mojo-compiler`, for the `mojo format` that `format`, `fmt` and
 # `format-check` run.
-mojo = "==1.3.0"
+mojo = "==1.4.0.dev2026122109"
 
 [tasks]
 test-db = "mojo run -I . tests/test_db.mojo"
@@ -84,14 +84,14 @@ name = "sqlite"
 format = "precompiled"
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 libsqlite = ">=3.45,<4"
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 libsqlite = ">=3.45,<4"
 
 # customs (github.com/magmalake/customs) reads this table; pixi ignores it.
