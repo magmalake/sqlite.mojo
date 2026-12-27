@@ -34,7 +34,7 @@ libsqlite3, with Pythonic context-manager transactions.
 ## This is a fork
 
 This repository is a fork of
-**[ehsanmok/sqlite](https://github.com/ehsanmok/sqlite) by Ehsan Mokhtarian**,
+**[ehsanmok/sqlite](https://github.com/ehsanmok/sqlite) by Ehsan M. Kermani**,
 MIT-licensed, and it stays MIT-licensed with his copyright — the FFI layer, the
 safe API, the transaction guard and most of the test suite are his work. Thank
 you.
