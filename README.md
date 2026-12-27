@@ -1,4 +1,26 @@
-# sqlite.mojo
+# sqlite.mojo (deprecated)
+
+> [!WARNING]
+> **This fork is deprecated. Use [ehsanmok/sqlite](https://github.com/ehsanmok/sqlite) instead**,
+> published on Mojo Forge as [`sqlite`](https://prefix.dev/channels/mojo-forge/packages/sqlite).
+> It no longer needs other Mojo packages, which was the reason for this fork,
+> and it does more: BLOBs, savepoints, a statement cache, online backup and an ORM.
+
+To switch, replace `sqlite-mojo` in `pixi.toml`:
+
+```toml
+[workspace]
+channels = ["https://prefix.dev/mojo-forge", "https://conda.modular.com/max", "conda-forge"]
+
+[dependencies]
+sqlite = { version = ">=0.3.0,<0.4", channel = "https://prefix.dev/mojo-forge" }
+```
+
+The import stays `from sqlite import …`. This repository's examples and unit
+tests run unchanged on `sqlite` 0.3.0 (checked on macOS). Remove `sqlite-mojo`
+when you add it: both packages install a module called `sqlite`.
+
+The rest of this page describes the fork as it was.
 
 [![mojoshelf](https://mojoshelf.org/badge/sqlite-mojo.svg)](https://mojoshelf.org/tins/sqlite-mojo) [![mojo nightly](https://mojoshelf.org/badge/sqlite-mojo/nightly.svg)](https://mojoshelf.org/tins/sqlite-mojo)
 
@@ -12,18 +34,18 @@ libsqlite3, with Pythonic context-manager transactions.
 ## This is a fork
 
 This repository is a fork of
-**[ehsanmok/sqlite](https://github.com/ehsanmok/sqlite) by Ehsan Mokhtarian**,
+**[ehsanmok/sqlite](https://github.com/ehsanmok/sqlite) by Ehsan M. Kermani**,
 MIT-licensed, and it stays MIT-licensed with his copyright — the FFI layer, the
 safe API, the transaction guard and most of the test suite are his work. Thank
 you.
 
-**What changed here, and why.** Upstream ships a third layer on top of the safe
+**What changed here, and why.** When this fork was made, upstream shipped a third layer on top of the safe
 API: an ORM (`create_table` / `insert` / `query`) driven by compile-time struct
 reflection through [morph](https://github.com/ehsanmok/morph), plus property
-tests driven by [mozz](https://github.com/ehsanmok/mozz). Both are git
-dependencies, so a package built from that source cannot be installed from a
-registry and compiled — the ORM's imports are unresolvable and the C library it
-needs is never declared. This fork is deliberately dependency-free instead:
+tests driven by [mozz](https://github.com/ehsanmok/mozz). Both were git
+dependencies, so a package built from that source could not be installed from a
+registry and compiled. Upstream 0.3.0 has since dropped them. This fork was made
+dependency-free instead:
 
 - The ORM layer is **removed**. `libsqlite` from conda-forge is the only thing
   this package depends on, and it is declared properly, so
@@ -39,10 +61,6 @@ needs is never declared. This fork is deliberately dependency-free instead:
   binary's rpath, which `mojo build` points at the environment it built in),
   and a library that can't be found is an Error saying to set
   `CONDA_PREFIX`, not an abort.
-
-That is a scope difference, not a criticism.
-**If you want the ORM, use [upstream](https://github.com/ehsanmok/sqlite)** —
-it is the more featureful library, and this fork tracks a narrower need.
 
 ## Why magmalake wants SQLite
 
@@ -150,14 +168,14 @@ directly if you need nesting.
 
 libsqlite3 is loaded through an `OwnedDLHandle` opened **once per process** and
 never closed, with all eighteen entry points resolved at that same moment.
-Upstream constructed one handle per `Database`, per `Statement` and per
+Upstream, when this was measured, constructed one handle per `Database`, per `Statement` and per
 `Transaction`, so every `db.prepare(...)` paid for a full dynamic-link cycle
 before it compiled any SQL. On an M4 (Mojo 1.0.0, macOS), open + `CREATE TABLE`
 + prepare:
 
 | | per iteration |
 |---|---|
-| handle per object (upstream) | 1.19 ms |
+| handle per object (upstream at the time) | 1.19 ms |
 | one handle per process | 20 µs |
 
 A fresh `Sqlite3FFI()` measures 22.8 µs against 15 ns to borrow the cached one.

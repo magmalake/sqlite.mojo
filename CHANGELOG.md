@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Deprecated
+
+- This fork. Use [ehsanmok/sqlite](https://github.com/ehsanmok/sqlite), on Mojo
+  Forge as `sqlite`.
+
 ## 0.4.6 - 2026-12-25
 
 ## 0.4.5 - 2026-12-21
